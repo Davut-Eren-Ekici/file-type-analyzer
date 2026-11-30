@@ -16,7 +16,7 @@ public class FileTypeAnalyzer { // özel bir klasör yolu vermek isterseniz java
             klasorYolu = args[0].trim();
         } else {
             Scanner scanner = new Scanner(System.in);
-            System.out.print("Taranacak klasör yolunu girin (varsayılan için Enter'a basın): ");
+            System.out.print("Taranacak klasör yolunu girin (Klasör isminde türkçe harf kullanmayınız,varsayılan için Enter'a basın): ");
             String giris = scanner.nextLine().trim();
             scanner.close();
 
