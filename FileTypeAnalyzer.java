@@ -6,8 +6,7 @@ import java.util.Map;
 import java.util.Scanner;
 import java.util.stream.Stream;
 
-public class FileTypeAnalyzer { // özel bir klasör yolu vermek isterseniz java -jar file-type-analyzer.jar
-                                // "Buraya Yolu Girin ve terminalde çalıştırın"
+public class FileTypeAnalyzer { 
     public static void main(String[] args) {
 
         String klasorYolu;
@@ -16,7 +15,7 @@ public class FileTypeAnalyzer { // özel bir klasör yolu vermek isterseniz java
             klasorYolu = args[0].trim();
         } else {
             Scanner scanner = new Scanner(System.in);
-            System.out.print("Taranacak klasör yolunu girin (Klasör isminde türkçe harf kullanmayınız,varsayılan için Enter'a basın): ");
+            System.out.print("Taranacak klasör yolunu girin (Klasör isminde türkçe harf Varsa Değiştiriniz),varsayılan için Enter'a basın): ");
             String giris = scanner.nextLine().trim();
             scanner.close();
 
@@ -27,7 +26,7 @@ public class FileTypeAnalyzer { // özel bir klasör yolu vermek isterseniz java
             }
         }
 
-        // Kullanıcı yolu çift tırnak içinde yapıştırırsa temizleyelim
+        
         klasorYolu = klasorYolu.replace("\"", "").trim();
 
         Path hedefKlasor = Path.of(klasorYolu);
