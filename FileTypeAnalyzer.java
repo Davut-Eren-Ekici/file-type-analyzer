@@ -6,7 +6,7 @@ import java.util.Map;
 import java.util.Scanner;
 import java.util.stream.Stream;
 
-public class FileTypeAnalyzer { 
+public class FileTypeAnalyzer {
     public static void main(String[] args) {
 
         String klasorYolu;
@@ -15,7 +15,8 @@ public class FileTypeAnalyzer {
             klasorYolu = args[0].trim();
         } else {
             Scanner scanner = new Scanner(System.in);
-            System.out.print("Taranacak klasör yolunu girin (Klasör isminde türkçe harf Varsa Değiştiriniz),varsayılan için Enter'a basın): ");
+            System.out.print(
+                    "Taranacak klasör yolunu girin (Klasör isminde türkçe harf Varsa Değiştiriniz),varsayılan için Enter'a basın): ");
             String giris = scanner.nextLine().trim();
             scanner.close();
 
@@ -26,7 +27,6 @@ public class FileTypeAnalyzer {
             }
         }
 
-        
         klasorYolu = klasorYolu.replace("\"", "").trim();
 
         Path hedefKlasor = Path.of(klasorYolu);
