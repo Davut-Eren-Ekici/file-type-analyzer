@@ -16,7 +16,7 @@ public class FileTypeAnalyzer {
         } else {
             Scanner scanner = new Scanner(System.in);
             System.out.print(
-                    "Taranacak klasör yolunu girin (Klasör isminde türkçe harf Varsa Değiştiriniz),varsayılan için Enter'a basın): ");
+                    "Taranacak klasör yolunu girin (Klasör isminde türkçe harf Varsa Değiştiriniz Aksi Halde Hata Alırsınız!! ,varsayılan için Enter'a basın ): ");
             String giris = scanner.nextLine().trim();
             scanner.close();
 
@@ -41,7 +41,7 @@ public class FileTypeAnalyzer {
 
         try (Stream<Path> dosyalar = Files.list(hedefKlasor)) {
             dosyalar
-                    .filter(Files::isRegularFile) // alt klasörleri eler yanlızca normal dosyaları geçirir
+                    .filter(Files::isRegularFile) 
                     .forEach(dosya -> {
                         String dosyaAdi = dosya.getFileName().toString();
                         String tur = turBelirle(dosyaAdi);
